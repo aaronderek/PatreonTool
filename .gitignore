@@ -1,0 +1,21 @@
+# Visual Studio / WinUI build artifacts
+.vs/
+AppxPackages/
+MSStore/
+PatreonArchiver/bin/
+PatreonArchiver/obj/
+PatreonArchiver/.dotnet/
+
+# Runtime/log artifacts
+PatreonArchiver/corehost.log
+PatreonArchiver/**/*.user
+PatreonArchiver/**/*.suo
+
+# Release packaging outputs
+releases/build-portable/publish-output/
+releases/build-portable/*.exe
+releases/*.msixupload
+
+# Common temp files
+*.log
+*.tmp

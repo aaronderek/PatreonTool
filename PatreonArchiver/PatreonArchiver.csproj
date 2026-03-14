@@ -1,0 +1,54 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.22621.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+    <RootNamespace>PatreonArchiver</RootNamespace>
+    <LangVersion>preview</LangVersion>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Platforms>x86;x64;ARM64</Platforms>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <UseWinUI>true</UseWinUI>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationIcon>Assets\PatreonArchiver.ico</ApplicationIcon>
+    <PackageIcon>Assets\StoreLogo.png</PackageIcon>
+    <!-- MSIX package version -->
+    <Version>1.2.0.0</Version>
+    <AssemblyVersion>1.2.0.0</AssemblyVersion>
+    <FileVersion>1.2.0.0</FileVersion>
+    <!-- Publisher display name (must match Package.appxmanifest) -->
+    <PublisherDisplayName>Tiger Maxxin</PublisherDisplayName>
+    <!-- Publish output -->
+    <AppxPackageDir>$(SolutionDir)AppxPackages\</AppxPackageDir>
+  </PropertyGroup>
+
+  <!-- Default: MSIX packaged mode (for development / store) -->
+  <PropertyGroup Condition="'$(WindowsPackageType)' == '' Or '$(WindowsPackageType)' == 'MSIX'">
+    <WindowsPackageType>MSIX</WindowsPackageType>
+    <EnableMsixTooling>true</EnableMsixTooling>
+    <GenerateTemporaryCertificate>true</GenerateTemporaryCertificate>
+  </PropertyGroup>
+
+  <!-- Portable / unpackaged mode (pass /p:WindowsPackageType=None) -->
+  <PropertyGroup Condition="'$(WindowsPackageType)' == 'None'">
+    <EnableMsixTooling>false</EnableMsixTooling>
+    <GenerateTemporaryCertificate>false</GenerateTemporaryCertificate>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="1.8.260209005" />
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.26100.4654" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
+    <PackageReference Include="HtmlAgilityPack" Version="1.11.72" />
+    <PackageReference Include="MegaApiClient" Version="1.10.5" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="PatreonArchiverLogo.png" />
+  </ItemGroup>
+
+</Project>
